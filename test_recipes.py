@@ -1,0 +1,27 @@
+from pathlib import Path
+import unittest
+
+import duckdb
+
+
+ROOT = Path(__file__).resolve().parent
+
+
+class ReportingRecipes(unittest.TestCase):
+    def test_spearman_with_ties(self):
+        with duckdb.connect() as connection:
+            rows = connection.execute((ROOT / "spearman.sql").read_text()).fetchall()
+        self.assertEqual(len(rows), 1)
+        self.assertAlmostEqual(rows[0][0], -0.9486832980505138)
+
+    def test_import_preserves_addresses_and_types(self):
+        with duckdb.connect() as connection:
+            result = connection.execute((ROOT / "extend-import.sql").read_text())
+            self.assertEqual(
+                [(column[0], str(column[1])) for column in result.description],
+                [("address", "VARCHAR"), ("rule", "VARCHAR"), ("district", "INTEGER")],
+            )
+            self.assertCountEqual(result.fetchall(), [
+                ("10 Main St", None, None),
+                ("21 Pine St", None, None),
+            ])
