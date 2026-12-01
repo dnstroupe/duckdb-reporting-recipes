@@ -8,6 +8,11 @@ ROOT = Path(__file__).resolve().parent
 
 
 class ReportingRecipes(unittest.TestCase):
+    def test_date_audit(self):
+        with duckdb.connect() as connection:
+            rows = connection.execute((ROOT / "audit-dates.sql").read_text()).fetchall()
+        self.assertEqual(rows, [("invalid", 1), ("missing", 2), ("valid", 2)])
+
     def test_spearman_with_ties(self):
         with duckdb.connect() as connection:
             rows = connection.execute((ROOT / "spearman.sql").read_text()).fetchall()

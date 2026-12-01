@@ -1,9 +1,10 @@
 # DuckDB reporting recipes
 
-Two runnable SQL examples for analysts working with survey scores and imported records. Both include their own input rows.
+Runnable SQL examples for analysts working with survey scores and imported records. Each includes their own input rows.
 
 | Example | Run in the DuckDB CLI | Expected result |
 | --- | --- | --- |
+| Audit imported date values | `.read audit-dates.sql` | 1 invalid, 2 missing, and 2 valid dates |
 | Rank correlation with tied scores | `.read spearman.sql` | About −0.948683 for four complete pairs |
 | Add typed fields during import | `.read extend-import.sql` | Two address rows with empty VARCHAR and INTEGER fields |
 
