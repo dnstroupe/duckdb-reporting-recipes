@@ -8,6 +8,15 @@ ROOT = Path(__file__).resolve().parent
 
 
 class ReportingRecipes(unittest.TestCase):
+    def test_reconcile_exports(self):
+        with duckdb.connect() as connection:
+            rows = connection.execute((ROOT / "reconcile-exports.sql").read_text()).fetchall()
+        self.assertEqual(rows, [
+            ("removed", 1, "open"),
+            ("added", 3, "closed"),
+            ("removed", 3, "waiting"),
+        ])
+
     def test_date_audit(self):
         with duckdb.connect() as connection:
             rows = connection.execute((ROOT / "audit-dates.sql").read_text()).fetchall()
