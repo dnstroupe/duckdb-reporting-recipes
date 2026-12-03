@@ -1,5 +1,6 @@
 from pathlib import Path
 import unittest
+import json
 
 import duckdb
 
@@ -8,6 +9,15 @@ ROOT = Path(__file__).resolve().parent
 
 
 class ReportingRecipes(unittest.TestCase):
+    def test_operational_examples(self):
+        directory = ROOT / "operations"
+        expected = json.loads((directory / "expected.json").read_text())
+        self.assertEqual(set(expected), {p.stem for p in directory.glob("*.sql")})
+        for name, rows in expected.items():
+            with self.subTest(example=name), duckdb.connect() as connection:
+                result = connection.execute((directory / f"{name}.sql").read_text()).fetchall()
+                self.assertEqual([list(row) for row in result], rows)
+
     def test_reconcile_exports(self):
         with duckdb.connect() as connection:
             rows = connection.execute((ROOT / "reconcile-exports.sql").read_text()).fetchall()
