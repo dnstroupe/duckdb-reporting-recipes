@@ -14,3 +14,7 @@ In the first example, the two tied x values both receive rank 2.5. Dropping the 
 For a CSV import, replace the sample input in the second example with your file and use the projection in a CREATE TABLE AS SELECT statement. For an existing table, separate ALTER TABLE statements inside one transaction preserve the existing table definition.
 
 Run the example checks with `python -m unittest test_recipes` in an environment with the DuckDB Python package installed.
+
+## Operational reporting
+
+[Browse 20 tested SQL examples](operations/README.md) for workload, timeliness, coverage, and report validation.
